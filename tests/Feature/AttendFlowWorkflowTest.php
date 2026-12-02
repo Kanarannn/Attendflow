@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Models\AttendanceLog;
 use App\Models\LeaveCategory;
 use App\Models\LeaveRequest;
 use App\Models\User;
@@ -75,9 +76,12 @@ class AttendFlowWorkflowTest extends TestCase
 
         $this->assertDatabaseHas('attendance_logs', [
             'user_id' => $employee->id,
-            'attendance_date' => '2026-12-01',
             'status' => 'hadir',
             'source' => 'fingerprint',
         ]);
+        $this->assertSame(
+            '2026-12-01',
+            AttendanceLog::where('user_id', $employee->id)->firstOrFail()->attendance_date->toDateString(),
+        );
     }
 }

@@ -12,6 +12,7 @@
 /.phpunit.cache
 /.vscode
 /.zed
+/.opencode/
 /auth.json
 /node_modules
 /public/build
@@ -25,3 +26,8 @@ _ide_helper.php
 Homestead.json
 Homestead.yaml
 Thumbs.db
+.agents/skills/antislop/SKILL.md
+.agents/skills/antislop-code/SKILL.md
+.agents/skills/antislop-copywriting/SKILL.md
+/.agents/skills/antislop*/
+.opencode/skills/antislop/SKILL.md
