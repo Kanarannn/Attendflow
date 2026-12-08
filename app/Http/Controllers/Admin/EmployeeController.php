@@ -20,6 +20,7 @@ class EmployeeController extends Controller
         ]);
 
         $employees = User::query()
+            ->where('is_active', true)
             ->when($filters['search'] ?? null, function ($query, $search) {
                 $query->where(function ($query) use ($search) {
                     $query->where('name', 'like', "%{$search}%")

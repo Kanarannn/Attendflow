@@ -52,15 +52,22 @@ class UserSeeder extends Seeder
             ['Zulfan Luthfiansyah Alparizi', '2507149'],
         ];
 
-        $lecturerEmails = array_map(
-            static fn (array $lecturer): string => "{$lecturer[1]}@upi.edu",
-            $lecturers,
+        $kaprodi = [
+            ['Muhammad Raditya Santosa', '2409461'],
+            ['Aura Putri Kireina', '2405963'],
+            ['Dewa Ahmad Septriansyah', '2401322'],
+            ['Syifa Aleyda Nur Fauziyah', '2406941'],
+        ];
+
+        $accountEmails = array_map(
+            static fn (array $account): string => "{$account[1]}@upi.edu",
+            array_merge($lecturers, $kaprodi),
         );
 
         User::query()
             ->where('role', '!=', 'admin')
-            ->whereNotIn('email', $lecturerEmails)
-            ->update(['is_active' => false]);
+            ->whereNotIn('email', $accountEmails)
+            ->delete();
 
         $lecturerPassword = Hash::make('12345');
 
@@ -72,6 +79,19 @@ class UserSeeder extends Seeder
                     'employee_number' => $nim,
                     'password' => $lecturerPassword,
                     'role' => 'dosen',
+                    'is_active' => true,
+                ],
+            );
+        }
+
+        foreach ($kaprodi as [$name, $nim]) {
+            User::updateOrCreate(
+                ['email' => "{$nim}@upi.edu"],
+                [
+                    'name' => $name,
+                    'employee_number' => $nim,
+                    'password' => $lecturerPassword,
+                    'role' => 'kaprodi',
                     'is_active' => true,
                 ],
             );

@@ -1,31 +1,35 @@
 @extends('layouts.guest')
 
 @section('content')
-<aside class="board-announcements" aria-labelledby="announcements-heading">
-    <h2 id="announcements-heading">
-        Pengumuman Resmi
-        <span>{{ $announcements->count() }} terbit</span>
+<section class="board-replacements" aria-labelledby="replacements-heading">
+    <h2 id="replacements-heading">
+        Kelas Pengganti
+        <span>{{ $replacementActivities->count() }} kelas</span>
     </h2>
+    <p class="board-intro">Jadwal yang telah disetujui Kaprodi.</p>
 
-    @forelse($announcements as $announcement)
-        <article class="entry">
-            <div class="dateblock">
-                <strong>{{ $announcement->published_at->format('d') }}</strong>
-                <span>{{ $announcement->published_at->locale('id')->translatedFormat('M') }}</span>
-                <small>{{ $announcement->published_at->format('Y') }}</small>
-            </div>
-            <div class="entry-body">
-                <h3>{{ $announcement->title }}</h3>
-                <p class="entry-meta">
-                    <span>Diterbitkan {{ $announcement->published_at->locale('id')->translatedFormat('l, d F Y') }}</span>
-                </p>
-                <p>{{ $announcement->body }}</p>
-            </div>
-        </article>
-    @empty
-        <p class="board-note">Belum ada pengumuman yang diterbitkan. Papan ini diperbarui oleh sekretariat program studi.</p>
-    @endforelse
-</aside>
+    @if($replacementActivities->isEmpty())
+        <p class="board-note">Belum ada kelas pengganti yang disetujui Kaprodi.</p>
+    @else
+        <ul class="agenda">
+            @foreach($replacementActivities as $activity)
+                <li>
+                    <div class="agenda-time">
+                        {{ $activity->activity_date->locale('id')->translatedFormat('d M Y') }}<br>
+                        {{ substr($activity->start_time, 0, 5) }}–{{ substr($activity->end_time, 0, 5) }}
+                    </div>
+                    <div class="agenda-body">
+                        <h3>{{ $activity->course_name }}</h3>
+                        <p>Dosen: {{ $activity->leaveRequest->user->name }}</p>
+                        @if($activity->location)
+                            <p>{{ $activity->location }}</p>
+                        @endif
+                    </div>
+                </li>
+            @endforeach
+        </ul>
+    @endif
+</section>
 
 <section class="board-agenda" aria-labelledby="agenda-heading">
     <h2 id="agenda-heading">

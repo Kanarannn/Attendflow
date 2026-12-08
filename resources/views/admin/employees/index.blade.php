@@ -9,7 +9,7 @@
     <div>
         <h1>Pegawai</h1>
         <p class="page-meta">
-            <span><strong>{{ $employees->total() }}</strong> {{ $hasFilters ? 'hasil filter' : 'akun terdaftar' }}</span>
+            <span><strong>{{ $employees->total() }}</strong> {{ $hasFilters ? 'hasil filter' : 'akun aktif' }}</span>
             <span>Dosen, tendik, Kaprodi, dan administrator prodi.</span>
         </p>
     </div>
@@ -40,13 +40,12 @@
 
 <div class="register" id="employee-table" data-loading-target aria-live="polite" aria-busy="false">
     <table>
-        <caption class="visually-hidden">Daftar pegawai program studi</caption>
+        <caption class="visually-hidden">Daftar pegawai aktif program studi</caption>
         <thead>
             <tr>
                 <th scope="col">Pegawai</th>
                 <th scope="col" class="hide-sm">NIP</th>
                 <th scope="col">Peran</th>
-                <th scope="col">Status</th>
                 <th scope="col" class="align-right">Aksi</th>
             </tr>
         </thead>
@@ -67,7 +66,6 @@
                         @endif
                     </td>
                     <td>{{ ['dosen' => 'Dosen / tendik', 'kaprodi' => 'Kaprodi', 'admin' => 'Admin'][$employee->role] ?? $employee->role }}</td>
-                    <td><x-status :value="$employee->is_active ? 'aktif' : 'nonaktif'" /></td>
                     <td class="align-right">
                         <div class="actions">
                             <a class="text-link" href="{{ route('admin.employees.edit', $employee) }}">Ubah</a>
@@ -83,7 +81,7 @@
                 </tr>
             @empty
                 <tr>
-                    <td class="empty" colspan="5">
+                    <td class="empty" colspan="4">
                         @if($hasFilters)
                             <strong>Tidak ada pegawai yang cocok.</strong>
                             <span>Coba kata kunci lain atau hapus filter.</span>

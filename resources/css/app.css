@@ -1399,31 +1399,21 @@ code {
     margin: 0 auto;
     padding: 30px clamp(18px, 4vw, 36px) 48px;
     display: grid;
-    grid-template-areas:
-        "announcements agenda";
-    grid-template-columns: minmax(0, 1.5fr) minmax(280px, 0.85fr);
+    grid-template-areas: "replacements agenda";
+    grid-template-columns: minmax(0, 1.2fr) minmax(280px, 0.9fr);
     gap: 24px;
     align-items: start;
 }
 
-.board-announcements {
-    grid-area: announcements;
-    align-self: start;
-    padding: 18px;
-    border: 1px solid var(--rule);
-    border-radius: 12px;
-    background: #f3eeea;
+.board-replacements {
+    grid-area: replacements;
 }
 
 .board-agenda {
     grid-area: agenda;
-    padding: 18px;
-    border: 1px solid var(--rule);
-    border-radius: 12px;
-    background: var(--sheet);
 }
 
-.board-announcements h2,
+.board-replacements h2,
 .board-agenda h2 {
     display: flex;
     align-items: baseline;
@@ -1437,12 +1427,18 @@ code {
     letter-spacing: -0.01em;
 }
 
-.board-announcements h2 span,
+.board-replacements h2 span,
 .board-agenda h2 span {
     color: var(--ink-3);
     font-size: 11px;
     font-weight: 500;
     letter-spacing: 0;
+}
+
+.board-intro {
+    margin: 0 0 14px;
+    color: var(--ink-2);
+    font-size: 13px;
 }
 
 .sr-only {
@@ -1455,79 +1451,6 @@ code {
     clip-path: inset(50%);
 }
 
-.entry {
-    display: grid;
-    grid-template-columns: 68px minmax(0, 1fr);
-    gap: 18px;
-    align-items: start;
-    padding: 18px 0;
-    border-bottom: 1px solid var(--rule);
-}
-
-.entry:first-of-type {
-    padding-top: 4px;
-}
-
-.dateblock {
-    display: grid;
-    align-content: start;
-    justify-items: center;
-    padding: 6px 0;
-    border: 1px solid var(--rule);
-    border-top: 2px solid var(--shell);
-    background: var(--sheet);
-}
-
-.dateblock strong {
-    font-size: 24px;
-    font-weight: 700;
-    letter-spacing: -0.03em;
-    line-height: 1;
-    font-variant-numeric: tabular-nums;
-}
-
-.dateblock span {
-    margin-top: 2px;
-    color: var(--ink-2);
-    font-size: 10.5px;
-    font-weight: 600;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-}
-
-.dateblock small {
-    margin-top: 4px;
-    color: var(--ink-3);
-    font: 10px/1.4 var(--font-mono);
-}
-
-.entry-body h3 {
-    margin: 0;
-    font-size: 17px;
-    font-weight: 700;
-    letter-spacing: -0.01em;
-    line-height: 1.3;
-    text-wrap: balance;
-}
-
-.entry-meta {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 2px 12px;
-    margin: 5px 0 0;
-    color: var(--ink-3);
-    font-size: 11.5px;
-}
-
-.entry-body p {
-    max-width: 66ch;
-    margin: 10px 0 0;
-    color: var(--ink-2);
-    font-size: 13.5px;
-    line-height: 1.65;
-    white-space: pre-line;
-}
-
 .agenda {
     margin: 0;
     padding: 0;
@@ -1537,7 +1460,7 @@ code {
 
 .agenda li {
     display: grid;
-    grid-template-columns: 74px minmax(0, 1fr);
+    grid-template-columns: 96px minmax(0, 1fr);
     gap: 14px;
     padding: 14px 0;
     border-bottom: 1px solid var(--rule);
@@ -1551,7 +1474,7 @@ code {
 
 .agenda-body h3 {
     margin: 0;
-    font-size: 14px;
+    font-size: 16px;
     font-weight: 700;
     line-height: 1.35;
 }
@@ -1559,11 +1482,7 @@ code {
 .agenda-body p {
     margin: 3px 0 0;
     color: var(--ink-3);
-    font-size: 12px;
-}
-
-.agenda-body .stamp {
-    margin-top: 6px;
+    font-size: 13px;
 }
 
 .board-note {
@@ -1575,10 +1494,6 @@ code {
     color: var(--ink-2);
     font-size: 12px;
     line-height: 1.55;
-}
-
-.board-note strong {
-    color: var(--ink);
 }
 
 .public-foot {
@@ -1829,10 +1744,11 @@ code {
 
     .board {
         grid-template-areas:
-            "announcements"
+            "replacements"
             "agenda";
         grid-template-columns: minmax(0, 1fr);
     }
+
 }
 
 @media (max-width: 640px) {
@@ -1897,15 +1813,6 @@ code {
     .pagination {
         align-self: stretch;
         justify-content: space-between;
-    }
-
-    .entry {
-        grid-template-columns: 54px minmax(0, 1fr);
-        gap: 12px;
-    }
-
-    .dateblock strong {
-        font-size: 20px;
     }
 
     .masthead-main {
