@@ -3,11 +3,37 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>@yield('title', 'AttendFlow')</title>
-    <style>body{font:16px/1.5 system-ui,sans-serif;max-width:900px;margin:2rem auto;padding:0 1rem;color:#172033}nav{border-bottom:1px solid #ddd;padding-bottom:1rem}a{color:#1456a0}.card{border:1px solid #ddd;padding:1rem;margin:1rem 0}</style>
+    <title>@yield('title', 'AttendFlow · Papan Informasi Prodi')</title>
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body>
-<nav><a href="{{ route('guest.index') }}">AttendFlow · Papan Informasi Program Studi</a> · <a href="{{ route('login') }}">Masuk</a></nav>
-<main>@yield('content')</main>
+<body class="public-shell">
+<header class="public-masthead">
+    <div class="wrap">
+        <div class="masthead-main">
+            <div>
+                <h1>AttendFlow</h1>
+                <p>Program Studi Ilmu Komputer · UPI</p>
+            </div>
+            <div class="public-actions">
+                <div class="masthead-date">
+                    <strong>{{ now()->locale('id')->translatedFormat('l') }}</strong>
+                    <span>{{ now()->locale('id')->translatedFormat('d F Y') }}</span>
+                </div>
+                <a class="btn" href="{{ route('login') }}">Masuk</a>
+            </div>
+        </div>
+    </div>
+</header>
+
+<main class="board">
+    @yield('content')
+</main>
+
+<footer class="public-foot">
+    <div class="wrap">
+        <span>AttendFlow · Universitas Pendidikan Indonesia</span>
+        <a href="{{ route('login') }}">Masuk ke akun prodi</a>
+    </div>
+</footer>
 </body>
 </html>

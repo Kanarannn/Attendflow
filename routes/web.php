@@ -18,6 +18,21 @@ use Illuminate\Support\Facades\Route;
 
 Route::get('/', [PublicBoardController::class, 'index'])->name('guest.index');
 
+Route::get('/__preview/{role}', function (Request $request, string $role) {
+    abort_unless(app()->environment('local'), 404);
+    $user = \App\Models\User::where('role', $role)->firstOrFail();
+    Auth::login($user);
+    $to = $request->query('to', match ($role) {
+        'admin' => '/admin/employees',
+        'kaprodi' => '/kaprodi/approvals',
+        'dosen' => '/dosen/dashboard',
+        default => abort(404),
+    });
+    abort_unless(str_starts_with($to, '/'), 400);
+
+    return redirect($to);
+});
+
 Route::middleware('guest')->group(function () {
     Route::view('/login', 'auth.login')->name('login');
     Route::post('/login', function (Request $request) {

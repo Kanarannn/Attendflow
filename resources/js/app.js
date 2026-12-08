@@ -1,3 +1,12 @@
+document.querySelectorAll('[data-rail-toggle]').forEach((toggle) => {
+    const rail = toggle.closest('[data-rail]');
+
+    toggle.addEventListener('click', () => {
+        const open = rail.classList.toggle('is-open');
+        toggle.setAttribute('aria-expanded', String(open));
+    });
+});
+
 document.querySelectorAll('[data-loading-form]').forEach((form) => {
     form.addEventListener('submit', () => {
         const submitButton = form.querySelector('button[type="submit"][data-loading-label]');
