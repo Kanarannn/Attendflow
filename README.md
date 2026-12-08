@@ -36,21 +36,22 @@
 
 ### 1. Halaman Publik (Guest)
 Menampilkan papan ketersediaan dosen hari ini, filter pencarian mata kuliah/dosen, jadwal kuliah pengganti, dan pengumuman resmi program studi.
-![Halaman Publik Guest](docs/screenshots/01-guest-board.png)
+![Halaman Publik Guest](screenshots/guest.png)
 
 ### 2. Dashboard & Pengajuan Izin (Dosen / Tendik)
 Menampilkan sisa kuota cuti tahunan, riwayat pengajuan, serta formulir pengajuan izin beserta unggahan lampiran dan kegiatan pengganti.
-![Dashboard Dosen](docs/screenshots/02-dosen-dashboard.png)
-![Form Pengajuan Izin](docs/screenshots/03-dosen-form-izin.png)
+![Dashboard Dosen](screenshots/dashboarddosen.png)
+![Form Pengajuan Izin](screenshots/formizin.png)
 
 ### 3. Persetujuan Digital (Kaprodi)
 Antrean peninjauan pengajuan ketidakhadiran lengkap dengan pratinjau dokumen lampiran, jadwal pengganti, dan tombol keputusan digital.
-![Persetujuan Kaprodi](docs/screenshots/04-kaprodi-approval.png)
+![Persetujuan Kaprodi](screenshots/formkaprodi.png)
 
 ### 4. Impor CSV & Rekapitulasi Bulanan (Admin Prodi)
 Halaman impor log presensi mesin *fingerprint* (CSV), pencatatan presensi kegiatan internal, dan tabel rekapitulasi kehadiran bulanan terpadu.
-![Impor CSV Admin](docs/screenshots/05-admin-import-csv.png)
-![Rekapitulasi Bulanan Admin](docs/screenshots/06-admin-rekap-bulanan.png)
+![Impor CSV Admin](screenshots/importcsv.png)
+![Rekapitulasi Bulanan Admin](screenshots/rekapbulanan.png)
+![Presensi Pegawai](screenshots/presensipegawai.png)
 
 ## Teknologi yang Digunakan
 

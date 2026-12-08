@@ -31,8 +31,5 @@
             @yield('content')
         </div>
     </main>
-    <footer class="signin-footer">
-        AttendFlow · Universitas Pendidikan Indonesia
-    </footer>
 </body>
 </html>

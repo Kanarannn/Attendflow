@@ -1,0 +1,44 @@
+- generic [active] [ref=e1]:
+  - link "Langsung ke konten" [ref=e2] [cursor=pointer]:
+    - /url: "#main"
+  - generic [ref=e3]:
+    - complementary [ref=e4]:
+      - generic [ref=e5]:
+        - link "AttendFlow Program Studi Ilmu Komputer · UPI" [ref=e6] [cursor=pointer]:
+          - /url: http://127.0.0.1:8000/kaprodi/approvals
+          - generic [ref=e7]:
+            - strong [ref=e8]: AttendFlow
+            - generic [ref=e9]: Program Studi Ilmu Komputer · UPI
+        - button "Menu" [ref=e10] [cursor=pointer]
+    - generic [ref=e11]:
+      - banner [ref=e12]:
+        - generic [ref=e13]:
+          - generic [ref=e14]: Senin, 07 Desember 2026
+          - link "Papan publik" [ref=e15] [cursor=pointer]:
+            - /url: http://127.0.0.1:8000
+      - main [ref=e16]:
+        - generic [ref=e18]:
+          - heading "Antrian persetujuan" [level=1] [ref=e19]
+          - paragraph [ref=e20]:
+            - generic [ref=e21]:
+              - strong [ref=e22]: "0"
+              - text: pengajuan menunggu keputusan
+            - generic [ref=e23]: Buka satu pengajuan untuk membaca lampiran dan jadwal pengganti.
+        - generic [ref=e24]:
+          - table "Pengajuan yang menunggu persetujuan" [ref=e25]:
+            - caption [ref=e26]: Pengajuan yang menunggu persetujuan
+            - rowgroup [ref=e27]:
+              - row [ref=e28]:
+                - columnheader "Ref." [ref=e29]
+                - columnheader "Pegawai" [ref=e30]
+                - columnheader "Kategori" [ref=e31]
+                - columnheader "Periode" [ref=e32]
+                - columnheader "Diajukan" [ref=e33]
+                - columnheader "Aksi" [ref=e34]
+            - rowgroup [ref=e35]:
+              - row [ref=e36]:
+                - cell "Tidak ada pengajuan yang menunggu. Antrian akan terisi saat dosen atau tendik mengirim pengajuan baru." [ref=e37]:
+                  - strong [ref=e38]: Tidak ada pengajuan yang menunggu.
+                  - generic [ref=e39]: Antrian akan terisi saat dosen atau tendik mengirim pengajuan baru.
+          - paragraph [ref=e41]: Menampilkan 0–0 dari 0
+      - contentinfo [ref=e42]: AttendFlow · Universitas Pendidikan Indonesia
