@@ -36,22 +36,22 @@
 
 ### 1. Halaman Publik (Guest)
 Menampilkan papan ketersediaan dosen hari ini, filter pencarian mata kuliah/dosen, jadwal kuliah pengganti, dan pengumuman resmi program studi.
-![Halaman Publik Guest](screenshots/guest.png)
+![Halaman Publik Guest](screenshot/guest.png)
 
 ### 2. Dashboard & Pengajuan Izin (Dosen / Tendik)
 Menampilkan sisa kuota cuti tahunan, riwayat pengajuan, serta formulir pengajuan izin beserta unggahan lampiran dan kegiatan pengganti.
-![Dashboard Dosen](screenshots/dashboarddosen.png)
-![Form Pengajuan Izin](screenshots/formizin.png)
+![Dashboard Dosen](screenshot/dashboarddosen.png)
+![Form Pengajuan Izin](screenshot/formizin.png)
 
 ### 3. Persetujuan Digital (Kaprodi)
 Antrean peninjauan pengajuan ketidakhadiran lengkap dengan pratinjau dokumen lampiran, jadwal pengganti, dan tombol keputusan digital.
-![Persetujuan Kaprodi](screenshots/formkaprodi.png)
+![Persetujuan Kaprodi](screenshot/formkaprodi.png)
 
 ### 4. Impor CSV & Rekapitulasi Bulanan (Admin Prodi)
 Halaman impor log presensi mesin *fingerprint* (CSV), pencatatan presensi kegiatan internal, dan tabel rekapitulasi kehadiran bulanan terpadu.
-![Impor CSV Admin](screenshots/importcsv.png)
-![Rekapitulasi Bulanan Admin](screenshots/rekapbulanan.png)
-![Presensi Pegawai](screenshots/presensipegawai.png)
+![Impor CSV Admin](screenshot/importcsv.png)
+![Rekapitulasi Bulanan Admin](screenshot/rekapbulanan.png)
+![Presensi Pegawai](screenshot/presensipegawai.png)
 
 ## Teknologi yang Digunakan
 
@@ -108,7 +108,7 @@ attendflow/
 │       ├── UserSeeder.php
 │       └── LeaveCategorySeeder.php
 ├── docs/
-│   └── screenshots/
+│   └── screenshot/
 ├── resources/
 │   └── views/
 │       ├── layouts/
