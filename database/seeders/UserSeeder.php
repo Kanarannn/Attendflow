@@ -52,6 +52,16 @@ class UserSeeder extends Seeder
             ['Zulfan Luthfiansyah Alparizi', '2507149'],
         ];
 
+        $lecturerEmails = array_map(
+            static fn (array $lecturer): string => "{$lecturer[1]}@upi.edu",
+            $lecturers,
+        );
+
+        User::query()
+            ->where('role', '!=', 'admin')
+            ->whereNotIn('email', $lecturerEmails)
+            ->update(['is_active' => false]);
+
         $lecturerPassword = Hash::make('12345');
 
         foreach ($lecturers as [$name, $nim]) {
