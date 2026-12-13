@@ -13,32 +13,32 @@
     --font-display: 'Inter', 'Archivo', ui-sans-serif, system-ui, sans-serif;
     --font-mono: ui-monospace, 'SFMono-Regular', 'Cascadia Mono', 'Roboto Mono', Menlo, Consolas, 'Liberation Mono', monospace;
 
-    --ink: #242326;
-    --ink-2: #45434a;
-    --ink-3: #62616a;
-    --paper: #faf9f6;
+    --ink: #292c36;
+    --ink-2: #4b5060;
+    --ink-3: #72798b;
+    --paper: #f3f4f8;
     --sheet: #ffffff;
-    --rule: #e4e4e7;
-    --rule-strong: #cfcbd0;
+    --rule: #e1e4eb;
+    --rule-strong: #cbd1dc;
 
-    --shell: #8b151b;
-    --shell-2: #6d1015;
+    --shell: #c8102e;
+    --shell-2: #a60d26;
     --shell-ink: #ffffff;
-    --shell-muted: #f2dadb;
+    --shell-muted: #f7dfe4;
 
-    --stamp: #8b151b;
-    --stamp-soft: #f8eceb;
+    --stamp: #c8102e;
+    --stamp-soft: #fbecef;
     --ok: #165b36;
     --ok-soft: #e7f3eb;
     --warn: #744308;
     --warn-soft: #fbf1d8;
     --bad: #8f1d24;
     --bad-soft: #f9e9e8;
-    --info: #8b151b;
-    --info-soft: #f1eff0;
+    --info: #00334b;
+    --info-soft: #e8f0f4;
 
-    --focus: #6d1015;
-    --focus-on-shell: #e7a744;
+    --focus: #00334b;
+    --focus-on-shell: #ffb43f;
     --radius: 8px;
 }
 
@@ -59,7 +59,7 @@ body {
 }
 
 ::selection {
-    background: #f7e8e3;
+    background: #f7dfe4;
     color: var(--shell-2);
 }
 
@@ -69,13 +69,13 @@ body {
 }
 
 ::-webkit-scrollbar-track {
-    background: #f1ece8;
+    background: #e9ebf1;
 }
 
 ::-webkit-scrollbar-thumb {
-    border: 2px solid #f1ece8;
+    border: 2px solid #e9ebf1;
     border-radius: 10px;
-    background: #b8a6a6;
+    background: #aeb5c2;
 }
 
 a {
@@ -260,7 +260,7 @@ select:disabled {
 .nav-group p {
     margin: 0 0 6px;
     padding: 0 10px;
-    color: #f2dadb;
+    color: #f7dfe4;
     font-size: 11px;
     font-weight: 600;
     letter-spacing: 0.06em;
@@ -297,8 +297,8 @@ select:disabled {
 }
 
 .nav-group a.is-current {
-    background: #f7e8e3;
-    color: #581015;
+    background: #f7dfe4;
+    color: #a60d26;
     font-weight: 700;
 }
 
@@ -572,12 +572,12 @@ button.btn {
 .btn:hover,
 button.btn:hover {
     border-color: var(--ink);
-    background: #f3eeea;
+    background: #f3f4f8;
     color: var(--ink);
 }
 
 .btn:active {
-    background: #eee8e4;
+    background: #e9ebf1;
 }
 
 .btn--primary,
@@ -694,7 +694,7 @@ button.btn:disabled {
 .register th {
     padding: 10px 14px;
     border-bottom: 1px solid var(--rule);
-    background: #f5f1ed;
+    background: #f3f4f8;
     color: var(--ink-2);
     font-size: 12px;
     font-weight: 700;
@@ -704,7 +704,7 @@ button.btn:disabled {
 
 .register td {
     padding: 12px 14px;
-    border-bottom: 1px solid #eeebea;
+    border-bottom: 1px solid #e1e4eb;
     font-size: 13px;
     vertical-align: middle;
 }
@@ -714,7 +714,7 @@ button.btn:disabled {
 }
 
 .register tbody tr:hover {
-    background: #fcfaf8;
+    background: #f7f8fb;
 }
 
 .register .ref {
@@ -757,7 +757,7 @@ button.btn:disabled {
 .register tfoot th,
 .register tfoot td {
     border-top: 2px solid var(--rule-strong);
-    background: #f5f1ed;
+    background: #f3f4f8;
     font-weight: 700;
 }
 
@@ -905,14 +905,14 @@ button.btn:disabled {
 
 .stamp--info {
     color: var(--info);
-    border-color: #bd7779;
-    background: #f8eceb;
+    border-color: #b7cbd6;
+    background: var(--info-soft);
 }
 
 .stamp--neutral {
-    color: #4a4750;
-    border-color: #d9d5d8;
-    background: #f1eff0;
+    color: var(--ink-2);
+    border-color: var(--rule-strong);
+    background: var(--paper);
 }
 
 .stamp--large {
@@ -1120,7 +1120,7 @@ code {
     padding: 2px 5px;
     border: 1px solid var(--rule);
     border-radius: 2px;
-    background: #f5f1ed;
+    background: #f3f4f8;
     color: var(--ink);
     font: 12px/1.5 var(--font-mono);
 }
@@ -1177,7 +1177,7 @@ code {
 .record-main th {
     padding: 10px 20px;
     border-bottom: 1px solid var(--rule);
-    background: #f5f1ed;
+    background: #f3f4f8;
     color: var(--ink-2);
     font-size: 11px;
     font-weight: 700;
@@ -1188,7 +1188,7 @@ code {
 
 .record-main td {
     padding: 12px 20px;
-    border-bottom: 1px solid #eeebea;
+    border-bottom: 1px solid #e1e4eb;
     font-size: 13px;
     vertical-align: middle;
 }
@@ -1216,7 +1216,7 @@ code {
     grid-template-columns: 140px minmax(0, 1fr);
     gap: 12px;
     padding: 11px 20px;
-    border-bottom: 1px solid #eeebea;
+    border-bottom: 1px solid #e1e4eb;
 }
 
 .record dl > div:last-child {
@@ -1255,7 +1255,7 @@ code {
     display: grid;
     gap: 2px;
     padding: 9px 0;
-    border-top: 1px solid #eeebea;
+    border-top: 1px solid #e1e4eb;
     font-size: 12.5px;
 }
 
@@ -1389,9 +1389,9 @@ code {
 }
 
 .public-actions .btn:hover {
-    border-color: #f2dadb;
-    background: #f2dadb;
-    color: #581015;
+    border-color: #f7dfe4;
+    background: #f7dfe4;
+    color: #a60d26;
 }
 
 .board {
