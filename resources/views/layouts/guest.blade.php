@@ -19,9 +19,12 @@
 <header class="public-masthead">
     <div class="wrap">
         <div class="masthead-main">
-            <div>
-                <h1>AttendFlow</h1>
-                <p>Program Studi Ilmu Komputer · UPI</p>
+            <div class="masthead-brand">
+                <x-brand-mark />
+                <div>
+                    <h1>AttendFlow</h1>
+                    <p>Program Studi Ilmu Komputer · UPI</p>
+                </div>
             </div>
             <div class="public-actions">
                 <div class="masthead-date">

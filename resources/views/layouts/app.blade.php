@@ -64,6 +64,7 @@
     <aside class="rail" data-rail>
         <div class="rail-top">
             <a class="rail-brand" href="{{ $home }}">
+                <x-brand-mark />
                 <span class="brand-copy">
                     <strong>AttendFlow</strong>
                     <span>Program Studi Ilmu Komputer · UPI</span>
@@ -79,7 +80,7 @@
                     <ul>
                         @foreach($items as [$label, $pattern, $route])
                             <li>
-                                <a href="{{ route($route) }}" @class(['is-current' => request()->routeIs($pattern)])>{{ $label }}</a>
+                                <a href="{{ route($route) }}" @class(['is-current' => request()->routeIs($pattern)]) @if(request()->routeIs($pattern)) aria-current="page" @endif>{{ $label }}</a>
                             </li>
                         @endforeach
                     </ul>
@@ -102,7 +103,7 @@
         <header class="topbar">
             <p class="topbar-area">{{ $areaLabel }}</p>
             <div class="topbar-meta">
-                <span class="topbar-date">{{ now()->locale('id')->translatedFormat('l, d F Y') }}</span>
+                @include('partials.topbar-clock')
                 <span class="topbar-user">
                     <strong>{{ $user->name }}</strong>
                     <span>{{ $roleLabel }}</span>

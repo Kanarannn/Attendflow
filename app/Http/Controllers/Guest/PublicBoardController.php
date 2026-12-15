@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Guest;
 
 use App\Http\Controllers\Controller;
+use App\Models\Announcement;
 use App\Models\ProdiEvent;
 use App\Models\ReplacementActivity;
 use Illuminate\View\View;
@@ -12,6 +13,11 @@ class PublicBoardController extends Controller
     public function index(): View
     {
         return view('guest.index', [
+            'announcements' => Announcement::query()
+                ->published()
+                ->latest('published_at')
+                ->take(4)
+                ->get(),
             'replacementActivities' => ReplacementActivity::query()
                 ->whereHas('leaveRequest', fn ($query) => $query
                     ->where('status', 'disetujui')

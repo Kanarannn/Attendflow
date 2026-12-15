@@ -1,7 +1,8 @@
 @extends('layouts.guest')
 
 @section('content')
-<section class="board-replacements" aria-labelledby="replacements-heading">
+<div class="board-main">
+<section class="board-replacements board-panel" aria-labelledby="replacements-heading">
     <h2 id="replacements-heading">
         Kelas Pengganti
         <span>{{ $replacementActivities->count() }} kelas</span>
@@ -31,7 +32,7 @@
     @endif
 </section>
 
-<section class="board-agenda" aria-labelledby="agenda-heading">
+<section class="board-agenda board-panel" aria-labelledby="agenda-heading">
     <h2 id="agenda-heading">
         Agenda Prodi
         <span>{{ $events->count() }} kegiatan</span>
@@ -61,4 +62,29 @@
         </ul>
     @endif
 </section>
+</div>
+
+<section class="board-announcements board-panel" aria-labelledby="announcements-heading">
+    <h2 id="announcements-heading">
+        Pengumuman
+        <span>{{ $announcements->count() }} terbaru</span>
+    </h2>
+
+    @if($announcements->isEmpty())
+        <p class="board-note">Belum ada pengumuman yang diterbitkan.</p>
+    @else
+        <ul class="announce-list">
+            @foreach($announcements as $announcement)
+                <li>
+                    <time datetime="{{ $announcement->published_at->toIso8601String() }}">
+                        {{ $announcement->published_at->locale('id')->translatedFormat('d F Y') }}
+                    </time>
+                    <h3>{{ $announcement->title }}</h3>
+                    <p>{{ \Illuminate\Support\Str::limit($announcement->body, 180) }}</p>
+                </li>
+            @endforeach
+        </ul>
+    @endif
+</section>
 @endsection
+

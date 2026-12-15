@@ -9,6 +9,7 @@
 <body class="signin">
     <header class="signin-cover">
         <a class="rail-brand" href="{{ route('guest.index') }}">
+            <x-brand-mark />
             <span class="brand-copy">
                 <strong>AttendFlow</strong>
                 <span>Program Studi Ilmu Komputer · UPI</span>

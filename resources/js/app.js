@@ -26,3 +26,20 @@ document.querySelectorAll('[data-loading-form]').forEach((form) => {
         }
     });
 });
+
+const clockDate = document.querySelector('[data-clock-date]');
+const clockTime = document.querySelector('[data-clock-time]');
+
+if (clockDate && clockTime) {
+    const tick = () => {
+        const now = new Date();
+
+        clockDate.textContent = now.toLocaleDateString('id-ID', { weekday: 'long', day: '2-digit', month: 'long', year: 'numeric' });
+        clockTime.textContent = now.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+        clockTime.dateTime = now.toISOString();
+    };
+
+    tick();
+    setInterval(tick, 1000);
+}
+
